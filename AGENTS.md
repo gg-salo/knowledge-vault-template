@@ -10,6 +10,16 @@ status: validated
 last_updated: YYYY-MM-DD
 ---
 
+## Any agent opening this vault (Codex, Claude and others)
+
+Codex and other agents read this file automatically. Before anything else:
+
+1. **Fresh vault?** If `me/voice.md`, `me/doctrine.md` or `me/profile.md` still contains `[PLACEHOLDER`, the vault has not been set up yet. Tell the user, then read `/SETUP.md` and follow it step by step. It is the same setup Claude runs from `/CLAUDE.md`.
+2. **Already set up?** Follow the Session Bootstrap in `/CLAUDE.md`: read the files it lists, then work under the rules below.
+3. `/CLAUDE.md` describes the librarian role, the commands and the key paths for every agent, not only Claude. Read it once per session.
+
+---
+
 # AGENTS.md — Root Write Authorization
 
 > Agent-facing counterpart to [[_RULES]]. Where _RULES is the human-readable constitution, this file is the machine-readable write contract. Read by every agent before any vault write.
