@@ -111,7 +111,7 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ### One-time / Maintenance
 | Command | What It Does |
 |---------|-------------|
-| `set up vault tooling` | Read `/workflows/inbox/setup-tooling.md`. Install Obsidian CLI + kepano-skills + QMD hybrid retrieval + MCP wiring + nightly cron. Idempotent — safe to re-run on new machine. ~10-15 min first run. |
+| `set up vault tooling` | Read `/workflows/inbox/setup-tooling.md`. Install Obsidian CLI + kepano-skills + QMD hybrid retrieval + MCP wiring. The search index refreshes through the SessionStart hook shipped in `.claude/`, not a cron. Idempotent — safe to re-run on new machine. ~10-15 min first run. |
 
 ---
 
