@@ -332,17 +332,21 @@ Every skill, workflow, playbook and agent definition carries `composition_level:
 
 ## 8. WEEKLY REVIEW CADENCE
 
+The one weekly review checklist. `CLAUDE.md` (`weekly review`) and `me/vault-guide.md` point here instead of keeping lists of their own.
+
 Every week, 15 minutes:
 ```
-0. Ontology scan — for each new inbox item (skills and workflows), apply Section 6b. If the shape is wrong (skill / workflow / doctrine / vault-strategy / system-pattern / playbook / agent), move it to the correct location BEFORE promoting or dismissing. Misfiled items never promote — they accumulate. The ontology scan is step zero because re-classifying before evaluating prevents wasted review cycles.
-1. Vault consistency check — run [[vault-consistency-check]] to catch structural drift across governance files (indexes, onboarding, canonical locations). Only strictly required when there's been a structural refactor since last review.
-2. Review /skills/inbox/ — promote or dismiss candidates
-3. Review /workflows/inbox/ — promote or dismiss candidates
-4. Review /me/ideas/_INBOX.md — develop or dismiss ideas
-5. Check /me/published/_INDEX.md — add any published posts
-6. Run [[sync-context]] on any project with significant recent development
-7. Check for stale [TODO] tags across the vault
+1. Skill candidates: review /skills/inbox/, promote or dismiss
+2. Ideas: review /me/ideas/_INBOX.md, develop or dismiss
+3. Published log: add anything you published to /me/published/_INDEX.md
+4. Stale TODOs: check for stale [TODO] tags across the vault
 ```
+
+Optional checks, when they apply:
+- **Ontology scan** (new items in `/skills/inbox/` or `/workflows/inbox/`): before item 1, apply Section 6b to each new item. If the shape is wrong (skill / workflow / doctrine / vault-strategy / system-pattern / playbook / agent), move it to the correct location before promoting or dismissing. Misfiled items never promote; they accumulate.
+- **Vault consistency check** (after a structural refactor): run [[vault-consistency-check]] to catch drift across governance files (indexes, onboarding, canonical locations).
+- **Workflow candidates** (items in `/workflows/inbox/`): promote or dismiss.
+- **Project contexts** (a project with significant recent development): run [[sync-context]] on it.
 
 ---
 

@@ -78,7 +78,7 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ### Weekly
 | Command | What It Does |
 |---------|-------------|
-| `weekly review` | Read vault-todo.md, run maintenance checklist (inbox review, idea review, published log, stale TODOs) |
+| `weekly review` | Read `_RULES.md` Section 8 and walk the user through its checklist: the four weekly items plus any optional check that applies. |
 | `harvest` | Read _RULES.md + `/workflows/inbox/harvest.md`. Sweep vault for content-flavored scattered material (drafts, journey, unexpressed doctrines/patterns, project silence, _INBOX content-flagged). Output flat inventory in chat for review and optional promotion to _INBOX. |
 | `converge` | Read _RULES.md + `/workflows/inbox/converge.md`. Vault-wide synthesis pass: scans dreams + doctrine + system-patterns + projects + /reading/ + _INBOX to surface ranked publishable opportunities with sourced material. |
 | `phone notes dump: [paste]` | Classify each note (content idea / doctrine candidate / inbox idea / noise), output routing plan |
