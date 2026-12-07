@@ -95,8 +95,8 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ### On Demand — Vault Operations
 | Command | What It Does |
 |---------|-------------|
-| `gobble: [URL or paste]` | Read _RULES.md + `/workflows/library/gobble.md`. Ingest source. Show routing plan first. Counter: "Dream eligible: X/5" surfaces in response. |
-| `dream` | Read _RULES.md + `/workflows/inbox/dream.md`. Cross-candidate batch synthesis on fresh gobbles + vault. Stages proposals to /me/dreams/. Auto-fires on 5+ counter + 30min quiet, OR manual. NEVER writes to vault canonicals. |
+| `gobble: [URL or paste]` | Read _RULES.md + `/workflows/library/gobble.md`. Ingest source. Show routing plan first. After about five gobbles since the last dream, suggest running `dream`. |
+| `dream` | Read _RULES.md + `/workflows/inbox/dream.md`. Cross-candidate batch synthesis on fresh gobbles + vault. Stages proposals to /me/dreams/. Runs only when the user types it (suggested after about five gobbles). NEVER writes to vault canonicals. |
 | `distill: [paste]` | Read _RULES.md + `/workflows/library/distill.md`. Classify, split, route. Show routing plan first. |
 | `skillify: [source]` | Read _RULES.md + `/workflows/library/skillify.md`. Classify ontology, apply rubric if skill, extract principle. Show routing plan first. |
 | `sync context: [project]` | Read _RULES.md. Diff codebase against vault context. Show changes before rewriting. |

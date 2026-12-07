@@ -100,7 +100,7 @@ Content production from the vault runs as a 5-stage pipeline of vault-operating 
 ```
 [[gobble]] (continuous) → /reading/[type]/
                        ↓
-[[dream]] (auto on threshold + 30min quiet, OR manual) → /me/dreams/[date-slug].md
+[[dream]] (you type it; suggested after ~5 gobbles) → /me/dreams/[date-slug].md
                        ↓
 [[harvest]] (weekly sweep) → flat inventory in chat
                        ↓
