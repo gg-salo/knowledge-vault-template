@@ -162,21 +162,19 @@ qmd search "test query" --json -n 3  # expect results, not []
 
 ### Step 10: Wire QMD into Claude Code MCP
 
-Edit `~/.claude/settings.json` to add the qmd MCP server. Use **absolute path** from `which qmd` (matters for nvm setups):
+**Detection:** `claude mcp get qmd` (skip this step if it shows the server)
 
-```json
-{
-  "mcpServers": {
-    "qmd": {
-      "command": "<absolute-path-from-which-qmd>",
-      "args": ["mcp"]
-    }
-  }
-}
+Register qmd as a user-scope MCP server, so every Claude Code session can use it (terminal and the desktop app's Code tab). Use the **absolute path** from `which qmd` (matters for nvm setups):
+
+```bash
+claude mcp add --scope user qmd -- "$(which qmd)" mcp
 ```
 
-If file doesn't exist → create with minimal structure.
-If exists with other settings → merge `mcpServers` block, preserving existing entries.
+Claude Code keeps user-scope MCP servers in `~/.claude.json`. It does not load MCP servers from `~/.claude/settings.json`, so don't add an `mcpServers` block there. If an earlier version of this workflow put one there, run the command above; the old block can be deleted.
+
+If `claude` isn't found (you only use the desktop app), install the CLI first: `brew install --cask claude-code`.
+
+**Verify:** `claude mcp get qmd` shows the server.
 
 ### Step 11: Index refresh — SessionStart hook (pre-shipped, no cron)
 
@@ -202,7 +200,7 @@ echo "kepano/obsidian-skills: $(ls -d ~/.claude/skills/obsidian-skills 2>/dev/nu
 echo "Node: $(node -v)"
 echo "QMD: $(qmd --version)"
 echo "QMD index: $(qmd status | grep 'Files:' | head -1)"
-echo "MCP entries (global): $(grep -c qmd ~/.claude/settings.json)"
+echo "QMD MCP server (user scope): $(claude mcp get qmd >/dev/null 2>&1 && echo registered || echo MISSING)"
 echo "SessionStart hook: $(ls .claude/hooks/qmd-refresh.sh 2>/dev/null && echo present || echo MISSING)"
 ```
 
@@ -221,7 +219,7 @@ echo "SessionStart hook: $(ls .claude/hooks/qmd-refresh.sh 2>/dev/null && echo p
 | `Collection 'vault' already exists` | Stale config from earlier failed install | Skip the add step; collection is configured |
 | `qmd embed` says "all hashes already have embeddings" but Files: 0 | Ran embed before update | Run `qmd update` first |
 | `qmd search` returns `[]` after embed | No documents indexed | `qmd status` shows Files: 0 → run `qmd update` |
-| `qmd` MCP doesn't appear after restart | PATH issue (nvm, custom location) | Use absolute path in settings.json |
+| `qmd` MCP doesn't appear after restart | Server written to `~/.claude/settings.json` (not read for MCP servers), or a PATH issue (nvm, custom location) | Re-register with `claude mcp add --scope user qmd -- "$(which qmd)" mcp` (absolute path) |
 
 ---
 
@@ -232,7 +230,7 @@ echo "SessionStart hook: $(ls .claude/hooks/qmd-refresh.sh 2>/dev/null && echo p
 Authoring-run gotchas (carried from the install session that produced this workflow):
 1. **`qmd embed` before `qmd update` is silently wrong.** Workflow MUST enforce ordering.
 2. **bun-installed QMD breaks** due to better-sqlite3 binding. Default to npm + `--build-from-source`.
-3. **Claude Desktop ≠ Claude Code MCP config.** This workflow edits `~/.claude/settings.json` (Claude Code). Claude Desktop standalone uses a different file.
+3. **MCP servers don't go in `~/.claude/settings.json`.** Claude Code reads user-scope servers from `~/.claude.json`, which `claude mcp add --scope user` writes; an `mcpServers` block in settings.json isn't loaded. The desktop app's chat config (`claude_desktop_config.json`) is a separate file again.
 
 ---
 
@@ -251,7 +249,7 @@ SETUP-TOOLING — vault tooling installer (idempotent, ~10-15 min first run)
  8. Vault collection          → qmd collection add .
  9. Context                   → qmd context add
 10. Update + embed            → update FIRST, then embed
-11. MCP wire                  → edit ~/.claude/settings.json (global)
+11. MCP wire                  → claude mcp add --scope user qmd (writes ~/.claude.json)
 12. Index refresh             → SessionStart hook (pre-shipped in vault .claude/, no cron)
 13. Restart Claude Code
 
