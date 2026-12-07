@@ -6,7 +6,7 @@ description: >
   steps are consistent, backlinks resolve, and timestamps are current.
   Run after any structural refactor or as part of weekly review.
 capabilities: [vault-maintenance, consistency-verification, structural-audit]
-outputs: structured pass/fail report covering 11 consistency checks
+outputs: structured pass/fail report covering 14 consistency checks
 cost: low
 speed: ~5 minutes
 metadata:
@@ -51,7 +51,7 @@ Without this: CLAUDE.md says one thing, _RULES.md says another, vault-guide.md s
 
 ## 3. CORE INSTRUCTIONS
 
-Run all 11 checks below. For each, report PASS or FAIL with specifics.
+Run all 14 checks below. For each, report PASS or FAIL with specifics.
 
 ### Check 1: File Existence
 
@@ -185,10 +185,10 @@ Verify the AGENTS.md write-authorization hierarchy is intact.
 
 **How:**
 - Confirm `/AGENTS.md` exists at vault root
-- Confirm `/me/AGENTS.md`, `/projects/AGENTS.md`, `/skills/AGENTS.md`, `/workflows/AGENTS.md`, `/reading/AGENTS.md` exist
-- Read each file and verify the frontmatter declares `name: agents-[folder]`, `type: reference`, `scope: all` or `scope: personal`
+- Confirm `/me/AGENTS.md`, `/projects/AGENTS.md`, `/skills/AGENTS.md`, `/workflows/AGENTS.md`, `/reading/AGENTS.md`, `/agents/AGENTS.md` exist
+- Read each file and verify the frontmatter declares `name: agents-[folder]` (`/agents/AGENTS.md` uses `agents-folder`), `type: reference`, `scope: all` or `scope: personal`
 - Verify per-folder AGENTS.md files reference the root [[AGENTS]] in their Connected Files
-- Flag any folder containing user content (skills, workflows, projects, reading, me) that lacks an AGENTS.md
+- Flag any folder containing user content (skills, workflows, projects, reading, me, agents) that lacks an AGENTS.md
 - Flag mismatches between root AGENTS.md's per-folder override list and the actual files present
 
 ### Check 13: Schema Reference Resolution
@@ -233,7 +233,7 @@ Verify `/agents/` folder exists with proper governance + library/inbox split (ad
 ### Check 2: Canonical Location Sync — [PASS/FAIL]
 [Details of any mismatches]
 
-[... repeat for all 11 checks ...]
+[... repeat for all 14 checks ...]
 
 ## Action Items
 1. [Specific fix needed, with file path and what to change]
