@@ -87,7 +87,7 @@ Scan the input and tag each section with a content type:
 | Action item | `/me/vault-todo.md` | Append to correct phase |
 | Multiple types | Split and route each | Never dump in one place |
 
-See [[_RULES#6b ONTOLOGY]] for the full 6-shape ontology.
+See [[_RULES#6b ONTOLOGY]] for the full 7-shape ontology.
 
 **Skill candidate depth check:** After initial classification, re-scan the source asking: "How does this actually work?", "What goes wrong without it?", and "Where else does this apply?" If answers cross domains, flag as skill candidate. Rich sources often contain 5-15 patterns that a single pass misses.
 

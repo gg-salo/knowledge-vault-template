@@ -25,7 +25,7 @@ description: >
 | **Example** | `voice.md` — writing directives any agent can apply | `gobble.md` — ingests sources into THIS vault's `/reading/` structure |
 | **Test** | "Could another agent system use this as-is?" → Yes | "Does this operate on vault files?" → Yes |
 
-See [[_RULES#6b ONTOLOGY]] for the full 5-shape diagnostic.
+See [[_RULES#6b ONTOLOGY]] for the full 7-shape diagnostic.
 
 ---
 

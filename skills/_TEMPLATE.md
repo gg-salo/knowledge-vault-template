@@ -35,7 +35,7 @@ A SKILL has two conditions that BOTH must hold:
 
 **Metadata red flag:** if you're about to write `type: pattern` in the frontmatter metadata block, pause. Files with `type: pattern` are almost always system architecture descriptions, not portable agent instructions. They belong in `/me/system-patterns.md`, not `/skills/`. If the content truly is a portable technique, use `type: process` or `type: review` instead.
 
-See [[_RULES#6b ONTOLOGY]] for the full 5-shape ontology and [[_RULES#6b.1 — The Pairing Pattern]] for the sibling rule.
+See [[_RULES#6b ONTOLOGY]] for the full 7-shape ontology and [[_RULES#6b.1 — The Pairing Pattern]] for the sibling rule.
 
 ---
 
