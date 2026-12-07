@@ -234,7 +234,7 @@ The dream operating stance: *tolerate ambiguity — not every dream output will 
 | 7 | Dream output never reviewed | Files accumulate in `/me/dreams/` never read | [[converge]] reads `/me/dreams/` as Source #7. Weekly cycle ensures dreams get curated. |
 | 8 | Large vault files exceed Read limits | `doctrine.md` and `_INBOX.md` fail Read tool | Use grep-based inventory passes per [[converge]] gotcha #7. |
 
-*Note: this workflow has not yet been used in real sessions. Real-usage gotchas required before promotion to `/workflows/library/` (per [[_RULES]] Section 6a). Promotion criterion: 3 weekly runs without breaking + 5+ real-usage gotchas captured.*
+*Note: this workflow has been run twice in the author's vault (April and June 2026), not yet by template users. Real-usage gotchas required before promotion to `/workflows/library/` (per [[_RULES]] Section 6a). Promotion criterion: 3 weekly runs without breaking + 5+ real-usage gotchas captured.*
 
 ---
 
