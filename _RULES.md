@@ -212,7 +212,7 @@ If an inbox item is in the wrong category, move it and flag the move in the targ
 
 ## 6b.1 — The Pairing Pattern: Sibling Files, Not Alternatives
 
-> Added after a portability audit revealed that the 5-shape ontology in Section 6b was being read as mutually exclusive, when the vault's actual working pattern is that a single concept can exist as multiple sibling files simultaneously.
+> Added after a portability audit revealed that the Section 6b ontology was being read as mutually exclusive, when the vault's actual working pattern is that a single concept can exist as multiple sibling files simultaneously.
 
 A concept is NOT limited to one shape. A single idea can have up to four sibling files:
 
@@ -259,7 +259,7 @@ These are siblings, not alternatives. Each file is editable independently. None 
 
 ### Related Sections
 
-- [[_RULES#6b ONTOLOGY]] — the 6 shapes this pattern operates on
+- [[_RULES#6b ONTOLOGY]] — the 7 shapes this pattern operates on
 - [[skillify]] — the classifier that routes fragments; uses this pattern for multi-shape sources
 - [[_TEMPLATE]] — the ontology check at the top of skill files enforces this rule
 
@@ -301,6 +301,25 @@ Before adding a new shape to Section 6b's ontology:
 
 ---
 
+## 6c. COMPOSITION LEVELS
+
+> A metadata layer, not a new shape: it tags the leverage tier of files that already exist. [[_SCHEMA]] §2 lists the same values.
+
+Every skill, workflow, playbook and agent definition carries `composition_level: atom | molecule | compound` in its metadata.
+
+| Tier | Description |
+|---|---|
+| **atom** | Single-purpose primitive. No skill/workflow calls. Near-deterministic. |
+| **molecule** | Chains 2-10 atoms for a scoped task. Bounded judgment. |
+| **compound** | Orchestrates molecules with significant agent autonomy. Needs human driver. |
+
+1. New skills, workflows and agent definitions default to `atom` unless they explicitly orchestrate others. New playbooks default to `compound`.
+2. **Reliability ceiling:** compounds spanning more than 8-10 molecules degrade. Split or simplify before that point.
+3. Composition level is metadata, not a new shape, so it doesn't break the 2-Instance Rule ([[_RULES#6b.2]]). A fourth tier would still need 2+ authored instances.
+4. Files without the tag count as `atom` until classified. Tag them on their next edit; no bulk rewrite needed.
+
+---
+
 ## 7. GOBBLE RULES
 
 - Source type detection is automatic from URL
@@ -313,17 +332,21 @@ Before adding a new shape to Section 6b's ontology:
 
 ## 8. WEEKLY REVIEW CADENCE
 
+The one weekly review checklist. `CLAUDE.md` (`weekly review`) and `me/vault-guide.md` point here instead of keeping lists of their own.
+
 Every week, 15 minutes:
 ```
-0. Ontology scan — for each new inbox item (skills and workflows), apply Section 6b. If the shape is wrong (skill / workflow / doctrine / vault-strategy / system-pattern / playbook / agent), move it to the correct location BEFORE promoting or dismissing. Misfiled items never promote — they accumulate. The ontology scan is step zero because re-classifying before evaluating prevents wasted review cycles.
-1. Vault consistency check — run [[vault-consistency-check]] to catch structural drift across governance files (indexes, onboarding, canonical locations). Only strictly required when there's been a structural refactor since last review.
-2. Review /skills/inbox/ — promote or dismiss candidates
-3. Review /workflows/inbox/ — promote or dismiss candidates
-4. Review /me/ideas/_INBOX.md — develop or dismiss ideas
-5. Check /me/published/_INDEX.md — add any published posts
-6. Run [[sync-context]] on any project with significant recent development
-7. Check for stale [TODO] tags across the vault
+1. Skill candidates: review /skills/inbox/, promote or dismiss
+2. Ideas: review /me/ideas/_INBOX.md, develop or dismiss
+3. Published log: add anything you published to /me/published/_INDEX.md
+4. Stale TODOs: check for stale [TODO] tags across the vault
 ```
+
+Optional checks, when they apply:
+- **Ontology scan** (new items in `/skills/inbox/` or `/workflows/inbox/`): before item 1, apply Section 6b to each new item. If the shape is wrong (skill / workflow / doctrine / vault-strategy / system-pattern / playbook / agent), move it to the correct location before promoting or dismissing. Misfiled items never promote; they accumulate.
+- **Vault consistency check** (after a structural refactor): run [[vault-consistency-check]] to catch drift across governance files (indexes, onboarding, canonical locations).
+- **Workflow candidates** (items in `/workflows/inbox/`): promote or dismiss.
+- **Project contexts** (a project with significant recent development): run [[sync-context]] on it.
 
 ---
 

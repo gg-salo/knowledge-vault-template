@@ -49,7 +49,7 @@ Every file in this vault belongs to one of four zones. Each zone has different w
 4. **Skills go to `/skills/inbox/` first.** Promotion to `/skills/library/` requires human review + real-usage gotcha + `composition_level` set.
 5. **Workflows go to `/workflows/inbox/` first.** Promotion requires N real-session uses + at least one gotcha.
 6. **Composition levels mandatory** per [[_RULES#6c]].
-7. **Ontology shape diagnostic mandatory** before creation. Six shapes per [[_RULES#6b]].
+7. **Ontology shape diagnostic mandatory** before creation. Seven shapes per [[_RULES#6b]].
 8. **Multi-abstraction layers required** per [[_RULES#11]].
 9. **Backlinks required** per [[_RULES#5]].
 10. **The Worthiness Gate applies at every intake.** Per [[doctrine|The Worthiness Gate]] (if doctrine.md is populated).

@@ -220,7 +220,7 @@ Brief checks against `/me/published/_INDEX.md` for "this angle was already publi
 | 5 | Slug collision with existing draft | New brief overwrites prior work | Step 6 routing plan must surface existing-file warning. User decides append vs overwrite. |
 | 6 | Auto-promoting picks to `_INBOX` then briefing | Adds unnecessary `_INBOX` entry for items being briefed immediately | Brief accepts in-context angle directly (Mode A). `_INBOX` is for DEFERRED briefing only, not pipeline staging. |
 
-*Note: this workflow has not yet been used in real sessions. Real-usage gotchas required before promotion to `/workflows/library/` (per [[_RULES]] Section 6a). Promotion criterion: 3 briefs run end-to-end without breaking + 5+ real-usage gotchas captured.*
+*Note: this workflow has been run end to end once in the author's vault (June 2026), not yet by template users. Real-usage gotchas required before promotion to `/workflows/library/` (per [[_RULES]] Section 6a). Promotion criterion: 3 briefs run end-to-end without breaking + 5+ real-usage gotchas captured.*
 
 ---
 

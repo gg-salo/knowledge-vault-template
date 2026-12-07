@@ -57,7 +57,7 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ## Critical Rules (Always Apply)
 
 1. **Routing plan mandatory.** Before ANY vault write (gobble, distill, skillify, or manual), show where files will be written and wait for explicit "confirm" / "go" / "proceed". Each routing plan requires its own approval.
-2. **Ontology check before creation.** Before creating a skill, run the Section 6b ontology diagnostic. Route elsewhere if it's a workflow, doctrine, vault strategy, system pattern, or playbook (6 shapes total). See [[skillify]] Step 2 for the classifier. See [[_RULES#6b.2]] for the 2-Instance Rule before proposing any new shape. **After shape=skill is confirmed, apply the extraction-lens diagnostic (capability vs principle, see [[_TEMPLATE]] EXTRACTION-LENS section). Capability skills require a first-invocation test before v0.2.0.**3. **Skills → inbox only.** New skills go to `/skills/inbox/`, never `/library/` directly. Promotion requires human review + real-usage gotchas.
+2. **Ontology check before creation.** Before creating a skill, run the Section 6b ontology diagnostic. Route elsewhere if it's a workflow, doctrine, vault strategy, system pattern, playbook, or agent (7 shapes total). See [[skillify]] Step 2 for the classifier. See [[_RULES#6b.2]] for the 2-Instance Rule before proposing any new shape. **After shape=skill is confirmed, apply the extraction-lens diagnostic (capability vs principle, see [[_TEMPLATE]] EXTRACTION-LENS section). Capability skills require a first-invocation test before v0.2.0.**3. **Skills → inbox only.** New skills go to `/skills/inbox/`, never `/library/` directly. Promotion requires human review + real-usage gotchas.
 4. **No duplicates.** Check if an existing file covers the topic before creating a new one.
 5. **Backlinks required.** Every file must link to at least one other vault file using `[[filename]]` syntax.
 6. **Frontmatter format.** First line `---`, each field on its own line, closing `---` before first heading. If visible in Obsidian reading view, it's broken.
@@ -78,7 +78,7 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ### Weekly
 | Command | What It Does |
 |---------|-------------|
-| `weekly review` | Read vault-todo.md, run maintenance checklist (inbox review, idea review, published log, stale TODOs) |
+| `weekly review` | Read `_RULES.md` Section 8 and walk the user through its checklist: the four weekly items plus any optional check that applies. |
 | `harvest` | Read _RULES.md + `/workflows/inbox/harvest.md`. Sweep vault for content-flavored scattered material (drafts, journey, unexpressed doctrines/patterns, project silence, _INBOX content-flagged). Output flat inventory in chat for review and optional promotion to _INBOX. |
 | `converge` | Read _RULES.md + `/workflows/inbox/converge.md`. Vault-wide synthesis pass: scans dreams + doctrine + system-patterns + projects + /reading/ + _INBOX to surface ranked publishable opportunities with sourced material. |
 | `phone notes dump: [paste]` | Classify each note (content idea / doctrine candidate / inbox idea / noise), output routing plan |
@@ -95,8 +95,8 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ### On Demand — Vault Operations
 | Command | What It Does |
 |---------|-------------|
-| `gobble: [URL or paste]` | Read _RULES.md + `/workflows/library/gobble.md`. Ingest source. Show routing plan first. Counter: "Dream eligible: X/5" surfaces in response. |
-| `dream` | Read _RULES.md + `/workflows/inbox/dream.md`. Cross-candidate batch synthesis on fresh gobbles + vault. Stages proposals to /me/dreams/. Auto-fires on 5+ counter + 30min quiet, OR manual. NEVER writes to vault canonicals. |
+| `gobble: [URL or paste]` | Read _RULES.md + `/workflows/library/gobble.md`. Ingest source. Show routing plan first. After about five gobbles since the last dream, suggest running `dream`. |
+| `dream` | Read _RULES.md + `/workflows/inbox/dream.md`. Cross-candidate batch synthesis on fresh gobbles + vault. Stages proposals to /me/dreams/. Runs only when the user types it (suggested after about five gobbles). NEVER writes to vault canonicals. |
 | `distill: [paste]` | Read _RULES.md + `/workflows/library/distill.md`. Classify, split, route. Show routing plan first. |
 | `skillify: [source]` | Read _RULES.md + `/workflows/library/skillify.md`. Classify ontology, apply rubric if skill, extract principle. Show routing plan first. |
 | `sync context: [project]` | Read _RULES.md. Diff codebase against vault context. Show changes before rewriting. |
@@ -111,7 +111,7 @@ Fall back down the list only when the higher tier can't answer. If you haven't r
 ### One-time / Maintenance
 | Command | What It Does |
 |---------|-------------|
-| `set up vault tooling` | Read `/workflows/inbox/setup-tooling.md`. Install Obsidian CLI + kepano-skills + QMD hybrid retrieval + MCP wiring + nightly cron. Idempotent — safe to re-run on new machine. ~10-15 min first run. |
+| `set up vault tooling` | Read `/workflows/inbox/setup-tooling.md`. Install Obsidian CLI + kepano-skills + QMD hybrid retrieval + MCP wiring. The search index refreshes through the SessionStart hook shipped in `.claude/`, not a cron. Idempotent — safe to re-run on new machine. ~10-15 min first run. |
 
 ---
 

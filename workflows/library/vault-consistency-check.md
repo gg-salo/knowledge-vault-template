@@ -6,7 +6,7 @@ description: >
   steps are consistent, backlinks resolve, and timestamps are current.
   Run after any structural refactor or as part of weekly review.
 capabilities: [vault-maintenance, consistency-verification, structural-audit]
-outputs: structured pass/fail report covering 11 consistency checks
+outputs: structured pass/fail report covering 14 consistency checks
 cost: low
 speed: ~5 minutes
 metadata:
@@ -33,7 +33,7 @@ Without this: CLAUDE.md says one thing, _RULES.md says another, vault-guide.md s
 
 ### Trigger conditions
 - After any structural refactor (moving files between directories, renaming sections, adding/removing canonical locations)
-- During weekly review (as step 0.5 — after ontology scan, before inbox review)
+- During weekly review, as one of the optional checks in _RULES.md Section 8
 - When a vault session produces confusing results that suggest stale references
 - After creating or deleting any file in `/skills/`, `/workflows/`, or `/me/`
 - After editing CLAUDE.md, _RULES.md, or vault-guide.md
@@ -51,7 +51,7 @@ Without this: CLAUDE.md says one thing, _RULES.md says another, vault-guide.md s
 
 ## 3. CORE INSTRUCTIONS
 
-Run all 11 checks below. For each, report PASS or FAIL with specifics.
+Run all 14 checks below. For each, report PASS or FAIL with specifics.
 
 ### Check 1: File Existence
 
@@ -97,17 +97,12 @@ Compare vault-guide.md's "Two-Minute Onboarding" file list against CLAUDE.md's "
 
 ### Check 5: Weekly Review Sync
 
-Compare weekly review steps across all three locations:
-- _RULES.md Section 8
-- vault-guide.md "Weekly Maintenance" section
-- CLAUDE.md weekly review command description (if it references specific steps)
+The weekly review checklist lives in one place: _RULES.md Section 8. vault-guide.md "Weekly Maintenance" and CLAUDE.md's `weekly review` row point to it.
 
-**How:** Extract the numbered steps from each. Flag:
-- Steps present in one location but missing from another
-- Steps in different order
-- Steps with materially different descriptions of the same action
-
-Note: vault-guide.md may have more detailed descriptions than _RULES.md. That is fine as long as the steps are the same.
+**How:** Flag:
+- vault-guide.md or CLAUDE.md listing weekly review steps of their own instead of pointing to _RULES.md Section 8
+- A pointer that names a different file or section
+- Any summary of the weekly items (vault-guide.md, README.md "Every week", SETUP.md wrap-up) that names an item Section 8 doesn't have
 
 ### Check 6: Index Accuracy
 
@@ -162,7 +157,7 @@ Verify _RULES.md Section 8 weekly review steps are numbered sequentially.
 **How:** Extract the step numbers from the code block. Confirm:
 - Numbers are sequential (no gaps)
 - No duplicate numbers
-- First number is 0 (current convention)
+- First number is 1 (current convention)
 
 ### Check 11: Connected Files Resolution
 
@@ -185,10 +180,10 @@ Verify the AGENTS.md write-authorization hierarchy is intact.
 
 **How:**
 - Confirm `/AGENTS.md` exists at vault root
-- Confirm `/me/AGENTS.md`, `/projects/AGENTS.md`, `/skills/AGENTS.md`, `/workflows/AGENTS.md`, `/reading/AGENTS.md` exist
-- Read each file and verify the frontmatter declares `name: agents-[folder]`, `type: reference`, `scope: all` or `scope: personal`
+- Confirm `/me/AGENTS.md`, `/projects/AGENTS.md`, `/skills/AGENTS.md`, `/workflows/AGENTS.md`, `/reading/AGENTS.md`, `/agents/AGENTS.md` exist
+- Read each file and verify the frontmatter declares `name: agents-[folder]` (`/agents/AGENTS.md` uses `agents-folder`), `type: reference`, `scope: all` or `scope: personal`
 - Verify per-folder AGENTS.md files reference the root [[AGENTS]] in their Connected Files
-- Flag any folder containing user content (skills, workflows, projects, reading, me) that lacks an AGENTS.md
+- Flag any folder containing user content (skills, workflows, projects, reading, me, agents) that lacks an AGENTS.md
 - Flag mismatches between root AGENTS.md's per-folder override list and the actual files present
 
 ### Check 13: Schema Reference Resolution
@@ -233,7 +228,7 @@ Verify `/agents/` folder exists with proper governance + library/inbox split (ad
 ### Check 2: Canonical Location Sync — [PASS/FAIL]
 [Details of any mismatches]
 
-[... repeat for all 11 checks ...]
+[... repeat for all 14 checks ...]
 
 ## Action Items
 1. [Specific fix needed, with file path and what to change]
@@ -248,7 +243,7 @@ Verify `/agents/` folder exists with proper governance + library/inbox split (ad
 | # | Gotcha | What goes wrong | What to do instead |
 |---|--------|-----------------|-------------------|
 | 1 | Check 3 misses narrative-incomplete trees | `vault-guide.md` folder tree silently omits files/dirs that exist on disk. Count comparison alone catches quantity drift but not listing drift — files exist but aren't documented. | Run a filesystem-vs-tree diff, not just count comparison. For each directory documented in `vault-guide.md`, `ls` it and flag any file present on disk but absent from the tree. |
-| 2 | Check 5 weekly-review sync has three sources | _RULES.md §8, vault-guide.md Weekly Maintenance, and CLAUDE.md's `weekly review` command description all describe the same steps but independently. Any of them can drift — most commonly vault-guide adds steps that never land in _RULES. | Treat _RULES.md §8 as the source of truth. Flag any step in vault-guide.md or CLAUDE.md that's missing from _RULES.md — then decide whether to add to _RULES or remove from the drifted file. |
+| 2 | Check 5 weekly-review sync has three sources | _RULES.md §8, vault-guide.md Weekly Maintenance, and CLAUDE.md's `weekly review` command description all describe the same steps but independently. Any of them can drift — most commonly vault-guide adds steps that never land in _RULES. | Keep the steps in _RULES.md §8 only; vault-guide.md and CLAUDE.md point to it. If a file grows its own list again, move anything new into §8 and replace the list with the pointer. |
 | 3 | Adding a new ontology shape requires updates in ≥ 5 places | When a new shape is added (per §6b.2 2-Instance Rule), _RULES.md §1 canonical locations, _RULES.md §6b ontology table, _RULES.md §8 ontology scan shape-list, CLAUDE.md canonical locations, and vault-guide.md Weekly Maintenance all need the new shape. Skipping any one creates silent drift. | Run this workflow immediately after any shape addition, not just at weekly review. The canonical-location update is the most commonly forgotten — it's the least prominent of the three _RULES.md touchpoints. |
 | 4 | Index drift accumulates between session boundaries | When new skills or workflows are added in one session and the relevant `_INDEX.md` isn't updated in the same routing plan, the inbox tables drift. Detection requires a `comm -23` filesystem-vs-index diff (Check 6) — count comparison alone misses it because totals can match while specific files are unindexed. | Any session that adds a skill or workflow MUST update the relevant `_INDEX.md` in the same routing plan. Treat the inbox table and the inbox directory as a single artifact. After every promote/demote, bump `last_updated`. |
 | 5 | Tri-source onboarding lists drift independently | CLAUDE.md "Session Bootstrap", vault-guide.md "Two-Minute Onboarding", and (potentially) _RULES.md preface all enumerate the canonical first-read files. Adding a new governance file (e.g., AGENTS.md, _SCHEMA.md) to one but not the others creates silent drift visible only when an agent reads from the lagging source. | Treat the three onboarding lists as ONE artifact split across three files. Any change to one requires evaluating the other two. Run Check 4 immediately after any governance addition. |
@@ -266,7 +261,7 @@ VAULT CONSISTENCY CHECK — COMPRESSED CHECKLIST
  2. Canonical sync    — _RULES.md Section 1 matches CLAUDE.md locations table
  3. Folder structure  — vault-guide.md tree matches actual filesystem
  4. Onboarding sync   — vault-guide.md bootstrap = CLAUDE.md bootstrap
- 5. Weekly review     — _RULES.md S8 = vault-guide.md maintenance = CLAUDE.md
+ 5. Weekly review     — one list in _RULES.md S8; vault-guide.md and CLAUDE.md point to it
  6. Index accuracy    — skills/_INDEX + workflows/_INDEX match their directories
  7. Doctrine backlinks — bidirectional links between doctrine.md and skills
  8. Workflow metadata  — library=validated, inbox=candidate, no mismatches
@@ -278,7 +273,7 @@ VAULT CONSISTENCY CHECK — COMPRESSED CHECKLIST
 14. Agents folder    — /agents/ structure exists; library/inbox match _INDEX; type: agent enforced
 
 RUN AFTER: any structural refactor, file moves, section renames
-RUN DURING: weekly review (between ontology scan and inbox review)
+RUN DURING: weekly review, as an optional check (_RULES.md S8)
 ```
 
 ---

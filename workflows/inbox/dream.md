@@ -5,8 +5,8 @@ description: >
   abstraction levels and finds non-obvious connections that no single
   source surfaces alone. Outputs proposals to /me/dreams/ — never writes
   to vault directly. Triggers on: dream, dream this batch, run dream,
-  synthesize fresh material, OR auto-fires when 5+ fresh gobbles have
-  accumulated since last run (suppressed during active gobble session).
+  synthesize fresh material. Never runs on its own: after about five
+  gobbles since the last run, suggest it and let the user type it.
   Do NOT use for Librarian ranking (that's [[converge]]) or per-gobble
   surface (deprecated — dream operates batch-wise only).
 capabilities: [cross-candidate-synthesis, non-obvious-connection-discovery, sandboxed-proposal, abstraction-layer-traversal]
@@ -51,7 +51,7 @@ The Librarian ([[converge]], [[gobble]]) handles obvious connections — materia
 
 ### Trigger conditions
 
-**Auto-fire (default):** When 5+ fresh gobbles have accumulated since last dream run AND no gobble has occurred in the last 30 minutes (suppresses auto-fire during active batch sessions per [[converge]] gotcha #9).
+**Suggested, never automatic:** nothing runs dream on its own. After about five gobbles since the last dream run, suggest it at the end of a gobble reply; the user types `dream` to run it. If the user is gobbling several sources in a row, suggest it once, after the last.
 
 **Manual triggers:**
 - User says "dream", "dream this batch", "run dream", "synthesize"
@@ -199,12 +199,10 @@ DO NOT auto-promote any proposal to vault. All exits require user confirmation:
 
 ## 4. REFERENCE MATERIAL
 
-### Auto-fire mechanics
-- Counter increments on each [[gobble]] run
-- Counter visible in gobble responses ("Dream eligible: X/5")
-- Auto-fire when counter hits 5 AND last gobble was >30 minutes ago
-- Counter resets to 0 after each `/dream` run
-- Manual override: `gobble: [URL] --no-dream-trigger` suppresses counter increment
+### When to suggest dream
+- Dream runs only when the user types `dream` (or another manual trigger). Nothing counts gobbles, and nothing starts it on its own.
+- After about five [[gobble]] runs since the last dream, suggest it in one line at the end of the gobble reply.
+- If the user is gobbling several sources in a row, suggest it once, after the last.
 
 ### When dream produces zero proposals
 Acceptable output. If batch lacks cross-candidate connections, dream says so. Don't force proposals.
@@ -227,7 +225,7 @@ The dream operating stance: *tolerate ambiguity — not every dream output will 
 
 | # | Gotcha | What goes wrong | What to do instead |
 |---|--------|-----------------|-------------------|
-| 1 | Per-gobble dream invocation | Each gobble triggers dream individually — too heavy, produces shallow per-source output | Dream operates BATCH-wise only. Auto-fire suppressed unless 5+ accumulated AND quiet period elapsed. |
+| 1 | Per-gobble dream invocation | Each gobble triggers dream individually — too heavy, produces shallow per-source output | Dream operates BATCH-wise only. Suggest it after about five gobbles since the last run, never after each one; the user decides when it runs. |
 | 2 | Forcing proposals when batch lacks connections | Output reads like padded reach for synthesis | Honest "0 proposals — batch lacked cross-candidate connections" is correct output. Don't pad. |
 | 3 | Dream output written to vault canonicals directly | Pollutes `/me/doctrine.md` or `/me/system-patterns.md` with un-vetted material | Dream NEVER writes to vault canonicals. All exits stage to `/me/dreams/` for review. |
 | 4 | Skipping the vault cross-reference load | Synthesis becomes isolated to fresh batch, misses vault-against-fresh matches | Step 4 is mandatory. The vault cross-reference IS the value of dream. |
@@ -236,7 +234,7 @@ The dream operating stance: *tolerate ambiguity — not every dream output will 
 | 7 | Dream output never reviewed | Files accumulate in `/me/dreams/` never read | [[converge]] reads `/me/dreams/` as Source #7. Weekly cycle ensures dreams get curated. |
 | 8 | Large vault files exceed Read limits | `doctrine.md` and `_INBOX.md` fail Read tool | Use grep-based inventory passes per [[converge]] gotcha #7. |
 
-*Note: this workflow has not yet been used in real sessions. Real-usage gotchas required before promotion to `/workflows/library/` (per [[_RULES]] Section 6a). Promotion criterion: 3 weekly runs without breaking + 5+ real-usage gotchas captured.*
+*Note: this workflow has been run twice in the author's vault (April and June 2026), not yet by template users. Real-usage gotchas required before promotion to `/workflows/library/` (per [[_RULES]] Section 6a). Promotion criterion: 3 weekly runs without breaking + 5+ real-usage gotchas captured.*
 
 ---
 
@@ -269,7 +267,7 @@ The dream operating stance: *tolerate ambiguity — not every dream output will 
 
 ```
 DREAM = batch synthesis → non-obvious connections → /me/dreams/
-TRIGGER: 5+ fresh gobbles + 30min quiet, OR manual
+TRIGGER: the user types dream (suggest it after about five gobbles since the last run)
 READ: operating filters + vault cross-reference surface (3 abstraction levels)
 GATE: 2/3 worthiness minimum per candidate (recency, relevance, resonance)
 SYNTHESIS: 4 passes — cross-candidate pattern, vault-against-fresh, doctrine tension, self-evidence

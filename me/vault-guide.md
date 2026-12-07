@@ -200,19 +200,7 @@ When two skills or doctrines conflict:
 
 ## Weekly Maintenance (15 minutes)
 
-```
-1. Review /skills/inbox/ — promote or dismiss candidates
-   Promotion criteria: at least one real-world usage,
-   gotchas section populated from actual failures
-
-2. Review /me/ideas/_INBOX.md — develop or dismiss ideas
-
-3. Check /me/published/_INDEX.md — log any published posts
-
-4. Run sync-context on any project with significant recent dev
-
-5. Check for stale [TODO] tags across the vault
-```
+Say `weekly review`. The checklist lives in one place, [[_RULES]] Section 8: four weekly items (skill candidates, ideas, published log, stale TODOs), plus optional checks when they apply.
 
 ---
 
