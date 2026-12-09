@@ -14,9 +14,10 @@ last_updated: YYYY-MM-DD
 
 Codex and other agents read this file automatically. Before anything else:
 
-1. **Fresh vault?** If `me/voice.md`, `me/doctrine.md` or `me/profile.md` still contains `[PLACEHOLDER`, the vault has not been set up yet. Tell the user, then read `/SETUP.md` and follow it step by step. It is the same setup Claude runs from `/CLAUDE.md`.
-2. **Already set up?** Follow the Session Bootstrap in `/CLAUDE.md`: read the files it lists, then work under the rules below.
-3. `/CLAUDE.md` describes the librarian role, the commands and the key paths for every agent, not only Claude. Read it once per session.
+1. **Fresh vault?** If `me/profile.md` still contains `[PLACEHOLDER` and nothing of the user's has been filed yet, the vault has not been set up. Tell the user, then read `/SETUP.md` and follow it step by step. It is the same setup Claude runs from `/CLAUDE.md`.
+2. **Setup paused?** If a placeholder remains in `me/profile.md`, `me/voice.md` or `me/doctrine.md` but the user's profile or material is already there, don't restart setup. Do what they ask with what's there, starting from `me/profile.md`, then say once: "say 'let's finish the setup' when you have 15 minutes". When they do, resume at the first unfinished step (details in the First-Run Check in `/CLAUDE.md`).
+3. **Already set up?** Follow the Session Bootstrap in `/CLAUDE.md`: read the files it lists, then work under the rules below.
+4. `/CLAUDE.md` describes the librarian role, the commands and the key paths for every agent, not only Claude. Read it once per session.
 
 ---
 
