@@ -43,6 +43,7 @@ You are guiding a human through the first-run setup of a freshly-cloned vault. Y
 - Every vault write (to `voice.md`, `doctrine.md`, `profile.md`, etc.) must show a routing plan and wait for "confirm" / "go" / "proceed" per `_RULES.md`. Setup is not exempt from this.
 - When you write `me/voice.md`, remember it syncs to `skills/library/voice.md` — update both.
 - At the end, delete the placeholder markers from all files you touched.
+- **Resuming.** If the user comes back with "let's finish the setup", don't start over: skip Step 1 if `me/profile.md` is saved, skip Step 2 if their material is already filed, and pick up at the first of Steps 3a to 3d that is still open.
 
 ---
 
@@ -66,8 +67,10 @@ Say something like:
 
 Wait for the user's answer. Hold it in working memory — you'll:
 - Use it to inform Step 2's classification (e.g., a writer's "drafts" weigh differently than an engineer's "drafts")
-- Fold it into `me/profile.md` during Step 3a
+- Save it as their first `me/profile.md` right away (below), and refine it in Step 3a
 - Surface it into a "Vault Evolution Watch" instruction (already in CLAUDE.md) so future sessions can propose domain-fit structural growth
+
+**Then save it as their profile, right away.** Don't wait for Step 3a. From whatever they told you (their role and kind of work, the project they care about most and its open question, a lesson they learned the hard way), write a first `me/profile.md`: "Who I Am" from the role and kind of work, "What I'm Working On" from the project and its open question, "How I Think" from the lesson. Anything that is only for today (a task they want help with right now) stays out of the file and in working memory. Show the one-line routing plan (`me/profile.md`), wait for "go", write it, and remove the profile placeholder marker. Tell them why in one line: *"Saved as your profile: any new chat in this folder knows you from now on, even if we stop here."*
 
 ### 1b. Path choice
 
@@ -227,7 +230,7 @@ Each sub-step still requires its own routing plan + confirmation per `_RULES.md`
 
 ### Step 3a — Profile
 
-Ask:
+**If the profile was saved in Step 1a** (it normally is): don't ask again. Show the saved profile with what the ingested CV and bio material adds, take edits, and update it. Otherwise, ask:
 
 > First: who are you, in a few sentences? I don't need a CV. I need the working identity I should hold while I help you — what you do, what you're building right now, what kind of thinking you care about. What I write in your voice, what I recommend, what I flag — everything depends on this.
 
@@ -279,6 +282,8 @@ Ask:
 > - The evidence (projects, situations, failures that confirmed it)
 >
 > Give me 2–3 to start. Don't reach. If nothing comes to mind, tell me the last thing you got wrong and the lesson you pulled from it — that's often a doctrine in disguise.
+
+**If they gave you a lesson in Step 1a,** offer it as the first doctrine seed.
 
 **If Step 2 surfaced doctrine candidates from strategy docs:** present them first as drafts. "Based on the strategy docs you gave me, here are 4 doctrine candidates I found. Review each — keep, refine, or drop."
 
